@@ -18,8 +18,11 @@
   function renderModelos() {
     const list = S.servicos.filter(s => s.tipo === 'aplicacao');
     // foto do modelo (foto_url vem da aba Servicos). Sem foto, mostra o desenho do mapeamento.
-    const midia = s => s.foto_url
-      ? `<figure class="foto"><img src="${esc(s.foto_url)}" alt="Cílios no modelo ${esc(s.nome)}" loading="lazy" style="object-position:${esc(s.foto_pos || '50% 50%')}"></figure>`
+    // fotos que já vêm com o site; a coluna foto_url da aba Servicos tem prioridade
+    const FOTOS = { 'volume-brasileiro': '50% 58%', boneca: '50% 42%', gatinho: '58% 55%', personalizado: '55% 52%' };
+    const foto = s => s.foto_url || (FOTOS[s.id] ? `assets/img/modelos/${s.id}.jpg` : '');
+    const midia = s => foto(s)
+      ? `<figure class="foto"><img src="${esc(foto(s))}" alt="Cílios no modelo ${esc(s.nome)}" loading="lazy" style="object-position:${esc(s.foto_pos || FOTOS[s.id] || '50% 50%')}"></figure>`
       : `<div class="map">${lashMapSVG(s.id, { label: 'Mapeamento do modelo ' + s.nome })}</div>`;
     $('#rail').innerHTML = list.map((s, i) => {
       const custom = s.id === 'personalizado';
@@ -276,6 +279,7 @@
     try {
       const r = await API.servicos();
       S.servicos = r.servicos;
+      if (r.config && r.config.sinal) C.SINAL = Number(r.config.sinal);   // o valor do sinal vem da aba Config da planilha
       renderModelos(); renderOpts();
       const q = new URLSearchParams(location.search);
       if (q.get('cupom')) $('#cupom').value = q.get('cupom').toUpperCase();
