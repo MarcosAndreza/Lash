@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu agendamento: Studio Glam Lashes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#440512">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .mini{padding:20px max(5vw,18px);overflow:hidden;position:relative}
+  .mini .spots{width:220px;right:-60px;top:-70px;opacity:.5}
+  .status{display:inline-block;padding:6px 14px;border-radius:999px;font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);margin-bottom:14px}
+  .status.off{background:color-mix(in srgb,var(--err) 12%,transparent);color:var(--err)}
+  #box h2{font-size:32px}
+  .stack-actions{display:grid;gap:10px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="demo-bar" id="demoBar" hidden>Modo demonstração: este é um agendamento de exemplo.</div>
+<header class="mini wine"><div class="spots" id="sp"></div><a class="brand" href="index.html" aria-label="Studio Glam Lashes, início"><span class="brand-mono" data-logo="mono"></span><span class="brand-txt">Studio Glam Lashes</span></a></header>
+
+<main class="band agendar" style="min-height:80vh">
+  <div class="booking" id="box" aria-live="polite">
+    <p class="small">Carregando seu agendamento…</p>
+  </div>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+{
+  const { $, esc, dataLonga, fim, Calendar, renderSlots, ask, toast, waLink, mapsLink, spots } = window.UI;
+  const C = window.GLAM_CONFIG, API = window.GlamAPI;
+  const box = $('#box');
+  const token = new URLSearchParams(location.search).get('t') || '';
+  let ag = null;
+  if (API.isMock) $('#demoBar').hidden = false;
+  spots($('#sp'), 5, 10); UI.mountLogos();
+
+  const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  const resumo = a => `<dl class="summary">${row('Serviço', esc(a.servico))}${row('Dia', esc(dataLonga(a.data)))}${row('Horário', `${esc(a.hora)} às ${fim(a.hora)}`)}${row('Total', esc(a.total_texto))}${row('Sinal pago', 'R$ ' + esc(a.sinal))}${row('No salão', esc(a.restante_texto))}</dl>`;
+  const wa = txt => waLink(C.WHATSAPP, txt);
+
+  function view() {
+    const nome = esc((ag.nome || '').split(' ')[0]);
+    if (ag.status === 'CANCELADO') {
+      box.innerHTML = `<span class="status off">Cancelado</span><h2 style="font-size:32px">Agendamento cancelado</h2>
+        <p class="small" style="margin-top:10px">Como combinado, o sinal fica retido. Quando quiser voltar, é só agendar de novo.</p>
+        <div class="stack-actions"><a class="btn btn-main" href="index.html#agendar">Agendar novo horário</a></div>`;
+      return;
+    }
+    const pode = API.pode24h(ag);
+    box.innerHTML = `<span class="status">${ag.remarcado ? 'Remarcado' : 'Confirmado'}</span>
+      <h2 style="font-size:32px">Oi, ${nome}!</h2>
+      <p class="small" style="margin:10px 0 18px">Este é o seu horário no Studio Glam Lashes.</p>
+      ${resumo(ag)}
+      ${pode ? `<p class="small">Você pode remarcar até 24 horas antes. O sinal vai junto para a nova data.</p>
+        <div class="stack-actions">
+          <button class="btn btn-main" id="remarcar">Remarcar horário</button>
+          <a class="btn btn-line" href="${mapsLink(C.LAT, C.LNG)}" target="_blank" rel="noopener">Como chegar</a>
+          <button class="btn-text" id="cancelar">Cancelar atendimento</button>
+        </div>`
+      : `<div class="notice">Faltam menos de 24 horas para o seu horário, então a remarcação pelo site está fechada. Fale direto com a Ester.</div>
+        <div class="stack-actions">
+          <a class="btn btn-main" href="${wa('Oi, Ester! Preciso falar sobre meu horário de ' + ag.hora + '.')}" target="_blank" rel="noopener">Falar com a Ester no WhatsApp</a>
+          <a class="btn btn-line" href="${mapsLink(C.LAT, C.LNG)}" target="_blank" rel="noopener">Como chegar</a>
+        </div>`}`;
+    if (pode) {
+      $('#remarcar').onclick = remarcar;
+      $('#cancelar').onclick = cancelar;
+    }
+  }
+
+  function remarcar() {
+    let data = null, hora = null;
+    box.innerHTML = `<div class="progress"><span>Remarcar: escolha o novo dia</span><button class="btn-text" id="voltar">Voltar</button></div>
+      <div id="cal"></div><div id="horas" hidden><h3 style="margin:22px 0 10px" id="diaTxt"></h3><div class="slots" id="slots"></div></div>
+      <p class="small" id="erro" style="color:var(--err);margin-top:12px"></p>`;
+    $('#voltar').onclick = view;
+    const min = new Date(); min.setHours(0, 0, 0, 0); min.setDate(min.getDate() + 1);
+    const max = new Date(min); max.setDate(max.getDate() + 59);
+    Calendar($('#cal'), { minDate: min, maxDate: max, load: m => API.dias(m), onPick: async d => {
+      data = d; $('#horas').hidden = false; $('#diaTxt').textContent = dataLonga(d);
+      $('#slots').innerHTML = '<p class="small">Carregando…</p>';
+      const { horarios } = await API.horarios(d);
+      renderSlots($('#slots'), horarios, null, async h => {
+        hora = h;
+        const ok = await ask({ title: 'Remarcar para este horário?', text: `${dataLonga(data)}, das ${hora} às ${fim(hora)}. Seu horário atual será liberado.`, ok: 'Sim, remarcar' });
+        if (!ok) return;
+        try { ag = (await API.remarcar(token || ag.token, data, hora)).agendamento; view(); toast('Horário remarcado. A confirmação vai chegar no WhatsApp.'); }
+        catch (e) { $('#erro').textContent = e.message; }
+      });
+      $('#horas').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }});
+  }
+
+  async function cancelar() {
+    const ok = await ask({ title: 'Cancelar o atendimento?', text: `Se você cancelar, o sinal de R$ ${C.SINAL} não é devolvido. Se o problema for só a data, prefira remarcar: o sinal vai junto.`, ok: 'Cancelar mesmo assim', cancel: 'Voltar' });
+    if (!ok) return;
+    try { ag = (await API.cancelar(token || ag.token)).agendamento; view(); }
+    catch (e) { toast(e.message); }
+  }
+
+  (async () => {
+    if (!token && !API.isMock) { box.innerHTML = '<h3>Link incompleto</h3><p class="small" style="margin-top:8px">Abra o link que chegou no seu WhatsApp, sem cortar nenhuma parte.</p>'; return; }
+    try { ag = (await API.gerenciar(token)).agendamento; view(); }
+    catch (e) { box.innerHTML = `<h3>Não encontramos esse agendamento</h3><p class="small" style="margin-top:8px">${esc(e.message)}</p><div class="stack-actions"><a class="btn btn-line" href="${wa('Oi, Ester! Não consegui abrir meu agendamento.')}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>`; }
+  })();
+}
+</script>
+</body>
+</html>

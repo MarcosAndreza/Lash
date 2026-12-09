@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Glam Lashes: extensão de cílios</title>
+<meta name="claude:search" content="Site de agendamento de um estúdio de extensão de cílios. A cliente conhece os modelos pelo mapeamento dos fios, escolhe dia e horário livres e paga um sinal via Pix para confirmar. Visual vinho, chocolate e creme com detalhes em dourado, pintas de onça e tipografia de moda.">
+<meta name="description" content="Extensão de cílios com Ester Bonelá em Conceição da Barra (ES). Veja os modelos e agende seu horário online.">
+<meta name="theme-color" content="#440512">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="demo-bar" id="demoBar" hidden>Modo demonstração · horários e pagamento simulados</div>
+
+<header class="hero band wine">
+  <div class="spots" id="spotsA"></div>
+  <div class="spots b" id="spotsB"></div>
+  <div class="topnav">
+    <a class="brand" href="#" aria-label="Studio Glam Lashes, início"><span class="brand-mono" data-logo="mono"></span><span class="brand-txt">Studio Glam Lashes</span></a>
+    <nav aria-label="Seções"><a href="#modelos">Modelos</a><a href="#agendar">Agendar</a><a href="#local">Onde fica</a></nav>
+  </div>
+  <div class="hero-body">
+    <div class="hero-logo" data-logo="full"></div>
+    <div class="divider hero-div" aria-hidden="true"><span>✦</span></div>
+    <span class="eyebrow">Lash design · Ester Bonelá</span>
+    <h1><span class="l1">seu olhar,</span> <span class="l2">desenhado</span> <span class="l3">fio a fio</span></h1>
+    <p>Extensão de cílios em Conceição da Barra. Escolha o modelo, veja os horários livres e garanta o seu com um sinal de R$ 30 no Pix.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="#agendar">Agendar horário</a>
+      <a class="btn btn-line" href="#modelos">Ver modelos</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band modelos" id="modelos" aria-labelledby="t-modelos">
+  <div class="wrap reveal">
+    <div class="head">
+      <div>
+        <span class="eyebrow">Os modelos</span>
+        <h2 id="t-modelos" class="lock">Escolha seu <span class="sc">olhar</span></h2>
+        <p class="lede" style="margin-top:22px">Veja como fica cada modelo. Ficou em dúvida? No Personalizado, a Ester avalia seus olhos e escolhe o desenho ideal pra você.</p>
+      </div>
+      <div class="rail-nav"><button type="button" id="railPrev" aria-label="Modelo anterior">‹</button><button type="button" id="railNext" aria-label="Próximo modelo">›</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Modelos de cílios"></div>
+  </div>
+</section>
+
+<section class="band manut choco" id="manutencao" aria-labelledby="t-manut">
+  <div class="wrap grid reveal">
+    <div>
+      <span class="eyebrow">A cada 20 dias</span>
+      <h2 id="t-manut">Manutenção</h2>
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+      <p class="lede">Os fios naturais caem e se renovam, e levam a extensão junto. A manutenção repõe o que caiu e mantém o efeito. O ideal é fazer a cada 20 dias, em média.</p>
+      <p><span class="price">R$ 80 a 90</span><br><span class="small">O valor exato é definido no atendimento.</span></p>
+      <a class="btn btn-main" href="#agendar" data-pick="manutencao">Agendar manutenção</a>
+    </div>
+    <div class="rule">
+      <h3>Para ser manutenção</h3>
+      <ul style="margin-top:12px">
+        <li>Você já fez a aplicação com a Ester.</li>
+        <li>Ainda tem pelo menos metade dos fios.</li>
+        <li>Com menos da metade, o atendimento vira aplicação completa e é cobrado como tal.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band passos" aria-labelledby="t-passos">
+  <div class="wrap reveal">
+    <span class="eyebrow">Passo a passo</span>
+    <h2 id="t-passos" class="lock">Como <span class="sc">funciona</span></h2>
+    <ol>
+      <li><span class="n">01</span><div><h3>Escolha o modelo</h3><p>Ou deixe a Ester escolher por você no Personalizado.</p></div></li>
+      <li><span class="n">02</span><div><h3>Dia e horário</h3><p>Só aparecem os horários que estão livres de verdade na agenda.</p></div></li>
+      <li><span class="n">03</span><div><h3>Sinal de R$ 30</h3><p>Via Pix, em até 1 hora. O valor é descontado do total.</p></div></li>
+      <li><span class="n">04</span><div><h3>Confirmação</h3><p>No seu WhatsApp, com o endereço e as orientações para o dia.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band fidelidade" id="fidelidade" aria-labelledby="t-fid">
+  <div class="wrap grid reveal">
+    <div>
+      <span class="eyebrow">Cartão fidelidade</span>
+      <h2 id="t-fid" class="lock">A cada 4, o 5º <span class="sc">com desconto</span></h2>
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+      <p class="lede">Cada atendimento realizado com a Ester vale 1 selo no seu cartão. Com 4 selos, o próximo atendimento sai com <b>15% de desconto</b>. Depois disso, o cartão recomeça.</p>
+      <p class="small">O cartão fica guardado no seu WhatsApp: não precisa de cadastro nem de papel. Ao agendar, você vê quantos selos já tem.</p>
+    </div>
+    <div class="selos" id="fidSelos" role="img" aria-label="Quatro selos e o quinto atendimento com 15% de desconto"></div>
+  </div>
+</section>
+
+<section class="band agendar" id="agendar" aria-labelledby="t-agendar">
+  <div class="booking" id="booking">
+    <div class="center">
+      <span class="eyebrow">Horários livres de verdade</span>
+      <h2 class="booking-title lock" id="t-agendar">Agende seu <span class="sc">horário</span></h2>
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+    </div>
+    <div id="flow">
+      <div class="progress"><span id="stepLabel">Passo 1 de 5: serviço</span><button type="button" class="btn-text" id="back" hidden>Voltar</button></div>
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="step" data-step="1">
+        <h3>Qual serviço?</h3>
+        <p class="small">Agora você paga só o sinal de R$ 30. O restante é pago no salão.</p>
+        <div class="opts" id="opts" role="radiogroup" aria-label="Serviços"></div>
+        <div id="manutBox" hidden>
+          <div class="notice">A manutenção é só para quem já fez a aplicação com a Ester e ainda tem pelo menos metade dos fios.</div>
+          <label class="check"><input type="checkbox" id="jaCliente"> Já fiz minha aplicação com a Ester.</label>
+          <label class="check"><input type="checkbox" id="ciente"> Estou ciente de que, com menos da metade dos fios, o atendimento será cobrado como aplicação completa.</label>
+        </div>
+        <div class="nav-row"><button type="button" class="btn btn-main" id="go1" disabled>Continuar</button></div>
+      </div>
+
+      <div class="step" data-step="2" hidden>
+        <h3>Escolha o dia</h3>
+        <p class="small">O pontinho marca os dias com horário livre. Agendamentos a partir de amanhã.</p>
+        <div id="cal"></div>
+      </div>
+
+      <div class="step" data-step="3" hidden>
+        <h3>Escolha o horário</h3>
+        <p class="small" id="diaEscolhido"></p>
+        <div class="slots" id="slots"></div>
+        <p class="small" style="margin-top:14px">Cada atendimento dura cerca de 2 horas.</p>
+      </div>
+
+      <form class="step" data-step="4" id="form" novalidate hidden>
+        <h3>Seus dados</h3>
+        <p class="small">A confirmação e os lembretes chegam no seu WhatsApp.</p>
+        <div class="field"><label for="nome">Nome completo</label><input id="nome" autocomplete="name" required><span class="err" id="e-nome"></span></div>
+        <div class="field"><label for="whats">WhatsApp</label><input id="whats" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(27) 99999-9999" required><span class="err" id="e-whats"></span></div>
+        <div class="fid-box" id="fidBox" hidden aria-live="polite"></div>
+        <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required><span class="small">Usado no comprovante do Pix.</span><span class="err" id="e-email"></span></div>
+        <div class="field">
+          <label for="aniDia">Data de aniversário</label>
+          <div class="two"><select id="aniDia" aria-label="Dia"></select><select id="aniMes" aria-label="Mês"></select></div>
+          <span class="small">No seu aniversário você ganha 10% de desconto.</span><span class="err" id="e-ani"></span>
+        </div>
+        <div class="field">
+          <label for="primeira">É sua primeira vez com extensão?</label>
+          <select id="primeira"><option value="">Escolha</option><option value="sim">Sim, primeira vez</option><option value="nao">Não, já usei antes</option></select>
+        </div>
+        <div class="field"><label for="alergias">Alergia ou sensibilidade nos olhos? (opcional)</label><textarea id="alergias" placeholder="Ex.: olhos sensíveis, alergia a cola, uso lente de contato"></textarea></div>
+        <div class="field">
+          <label for="cupom">Cupom (opcional)</label>
+          <div class="coupon"><input id="cupom" autocapitalize="characters" placeholder="NIVER-…"><button type="button" class="btn btn-line" id="aplicar">Aplicar</button></div>
+          <span class="small" id="cupomMsg"></span>
+        </div>
+        <label class="check"><input type="checkbox" id="aceite"> <span>Li e aceito a <a href="#politica">política de sinal, remarcação e cancelamento</a>.</span></label>
+        <label class="check"><input type="checkbox" id="msgs"> Aceito receber mensagens do Studio Glam Lashes no WhatsApp: confirmação, lembretes e novidades.</label>
+        <span class="err" id="e-aceite" style="color:var(--err);font-size:14px"></span>
+        <div class="nav-row"><button type="submit" class="btn btn-main">Revisar agendamento</button></div>
+      </form>
+
+      <div class="step" data-step="5" hidden>
+        <div id="revisao">
+          <h3>Confira e pague o sinal</h3>
+          <p class="small">O horário fica guardado por 1 hora depois que você gerar o Pix.</p>
+          <dl class="summary" id="resumo"></dl>
+          <p class="small" id="erroReserva" style="color:var(--err)"></p>
+          <div class="nav-row"><button type="button" class="btn btn-main" id="pagar">Gerar Pix de R$ 30</button></div>
+        </div>
+        <div class="pix" id="pixBox" hidden>
+          <h3>Pague o sinal no Pix</h3>
+          <p class="small" style="margin:0">Abra o app do seu banco e escaneie o código ou use o Pix Copia e Cola.</p>
+          <div class="qr" id="qr"></div>
+          <div><div class="timer" id="timer">60:00</div><span class="small">para pagar antes do horário voltar para a agenda</span></div>
+          <div class="copy"><code id="pixCode"></code><button type="button" class="btn btn-line" id="copiar">Copiar código Pix</button></div>
+          <div class="waiting"><span class="dot"></span> Aguardando o pagamento. Esta tela atualiza sozinha.</div>
+          <div class="demo-tool" id="demoTool" hidden>
+            <p class="small">Demonstração: no site real, o Mercado Pago avisa o pagamento sozinho.</p>
+            <button type="button" class="btn btn-line" id="simular">Simular Pix pago</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="done" id="done" hidden aria-live="polite">
+      <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>Horário confirmado!</h3>
+      <p class="small" style="margin-top:8px">Enviamos a confirmação para o seu WhatsApp.</p>
+      <dl class="summary" id="resumoFinal" style="text-align:left"></dl>
+      <div class="actions">
+        <a class="btn btn-main" id="addCal" target="_blank" rel="noopener">Adicionar à minha agenda</a>
+        <a class="btn btn-line" id="rota" target="_blank" rel="noopener">Como chegar</a>
+        <a class="btn-text" id="demoGerenciar" href="gerenciar.html" hidden>Ver a página de remarcação (demonstração)</a>
+        <button type="button" class="btn-text" id="novo">Fazer outro agendamento</button>
+      </div>
+    </div>
+
+    <div class="done" id="expirado" hidden>
+      <h3>O prazo do Pix terminou</h3>
+      <p class="small" style="margin-top:8px">O horário voltou para a agenda. Se ainda quiser, escolha um novo horário.</p>
+      <div class="actions"><button type="button" class="btn btn-main" id="recomecar">Escolher outro horário</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sobre" aria-labelledby="t-sobre">
+  <div class="wrap grid reveal">
+    <figure><img src="assets/img/ester.jpg" alt="Ester Bonelá, lash designer" width="853" height="1280" loading="lazy"></figure>
+    <div>
+      <span class="eyebrow">Quem faz</span>
+      <h2 id="t-sobre">Ester Bonelá</h2>
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+      <p class="lede">Lash designer em Conceição da Barra. Antes de cada aplicação, a Ester olha o formato dos seus olhos e do seu rosto para escolher a curvatura, a espessura e o comprimento dos fios.</p>
+      <p class="lede">O resultado é um olhar marcante que continua parecendo o seu.</p>
+      <div class="sig">Ester</div>
+    </div>
+  </div>
+</section>
+
+<section class="band politica" id="politica" aria-labelledby="t-pol">
+  <div class="wrap reveal">
+    <span class="eyebrow">Sinal, remarcação e cancelamento</span>
+    <h2 id="t-pol" class="lock">Nossos <span class="sc">combinados</span></h2>
+    <div class="list">
+      <details><summary>Sinal de R$ 30</summary><p>Para confirmar o horário, é preciso pagar R$ 30 via Pix em até 1 hora depois de reservar. O valor é descontado do total no dia. Sem o pagamento, o horário volta para a agenda.</p></details>
+      <details><summary>Remarcação</summary><p>Você pode remarcar até 1 dia (24 horas) antes, pelo link que chega no seu WhatsApp. O sinal vai junto para a nova data. Com menos de 24 horas, fale direto com a Ester.</p></details>
+      <details><summary>Desistência e falta</summary><p>Se você desistir do atendimento ou não comparecer, o sinal fica retido. Ele cobre o horário que ficou reservado para você.</p></details>
+      <details><summary>Manutenção</summary><p>Só para quem já fez a aplicação com a Ester e ainda tem pelo menos metade dos fios. Com menos da metade, o atendimento vira aplicação completa e é cobrado como tal. O valor fica entre R$ 80 e R$ 90 e é definido no atendimento.</p></details>
+      <details><summary>Pagamento do restante</summary><p>O restante do valor é pago no salão, no dia do atendimento.</p></details>
+      <details><summary>Cupom de aniversário</summary><p>No seu aniversário você recebe no WhatsApp um cupom de 10% para usar em qualquer aplicação completa em até 30 dias.</p></details>
+      <details><summary>Cartão fidelidade</summary><p>Cada atendimento realizado vale 1 selo. Com 4 selos, o 5º atendimento (aplicação ou manutenção) sai com 15% de desconto, e o cartão recomeça. Faltas e cancelamentos não contam selo. O desconto do cartão não soma com o cupom de aniversário: vale o maior.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band local wine" id="local" aria-labelledby="t-local">
+  <div class="spots" id="spotsC"></div>
+  <div class="wrap" style="position:relative">
+    <span class="eyebrow">Conceição da Barra · ES</span>
+    <h2 id="t-local" class="lock">Onde <span class="sc">fica</span></h2>
+    <p style="margin-top:22px;max-width:46ch;color:var(--on-wine-2)">Toque em "Como chegar" para abrir a rota no seu mapa.</p>
+    <div class="hours">
+      <div><span>Segunda a sexta</span><span>8h às 17h30</span></div>
+      <div><span>Sábado</span><span>8h às 12h</span></div>
+      <div><span>Domingo</span><span>Fechado</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-main" id="rotaLocal" target="_blank" rel="noopener">Como chegar</a>
+      <a class="btn btn-line" id="waLocal" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-line" id="igLocal" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="foot-logo" href="#" aria-label="Studio Glam Lashes, voltar ao topo" data-logo="full"></a><span>© 2026 Studio Glam Lashes · lash design por Ester Bonelá</span><span id="footWa"></span></div></footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/lashmap.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
