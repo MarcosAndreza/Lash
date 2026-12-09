@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio Glam Lashes: extensão de cílios</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Ester Bonelá: extensão de cílios</title>
 <meta name="claude:search" content="Site de agendamento de um estúdio de extensão de cílios. A cliente conhece os modelos pelo mapeamento dos fios, escolhe dia e horário livres e paga um sinal via Pix para confirmar. Visual vinho, chocolate e creme com detalhes em dourado, pintas de onça e tipografia de moda.">
 <meta name="description" content="Extensão de cílios com Ester Bonelá em Conceição da Barra (ES). Veja os modelos e agende seu horário online.">
 <meta name="theme-color" content="#440512">
@@ -20,13 +21,13 @@
   <div class="spots" id="spotsA"></div>
   <div class="spots b" id="spotsB"></div>
   <div class="topnav">
-    <a class="brand" href="#" aria-label="Studio Glam Lashes, início"><span class="brand-mono" data-logo="mono"></span><span class="brand-txt">Studio Glam Lashes</span></a>
+    <a class="brand" href="#" aria-label="Ester Bonelá, início"><span class="brand-mono" data-logo="mono"></span><span class="brand-txt">Ester Bonelá</span></a>
     <nav aria-label="Seções"><a href="#modelos">Modelos</a><a href="#agendar">Agendar</a><a href="#local">Onde fica</a></nav>
   </div>
   <div class="hero-body">
     <div class="hero-logo" data-logo="full"></div>
     <div class="divider hero-div" aria-hidden="true"><span>✦</span></div>
-    <span class="eyebrow">Lash design · Ester Bonelá</span>
+    <span class="eyebrow">Lash designer · Conceição da Barra</span>
     <h1><span class="l1">seu olhar,</span> <span class="l2">desenhado</span> <span class="l3">fio a fio</span></h1>
     <p>Extensão de cílios em Conceição da Barra. Escolha o modelo, veja os horários livres e garanta o seu com um sinal de R$ 30 no Pix.</p>
     <div class="actions">
@@ -137,10 +138,10 @@
       <form class="step" data-step="4" id="form" novalidate hidden>
         <h3>Seus dados</h3>
         <p class="small">A confirmação e os lembretes chegam no seu WhatsApp.</p>
-        <div class="field"><label for="nome">Nome completo</label><input id="nome" autocomplete="name" required><span class="err" id="e-nome"></span></div>
+        <div class="field"><label for="nome">Nome completo</label><input id="nome" autocomplete="name" maxlength="80" required><span class="err" id="e-nome"></span></div>
         <div class="field"><label for="whats">WhatsApp</label><input id="whats" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(27) 99999-9999" required><span class="err" id="e-whats"></span></div>
         <div class="fid-box" id="fidBox" hidden aria-live="polite"></div>
-        <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required><span class="small">Usado no comprovante do Pix.</span><span class="err" id="e-email"></span></div>
+        <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" maxlength="120" required><span class="small">Usado no comprovante do Pix.</span><span class="err" id="e-email"></span></div>
         <div class="field">
           <label for="aniDia">Data de aniversário</label>
           <div class="two"><select id="aniDia" aria-label="Dia"></select><select id="aniMes" aria-label="Mês"></select></div>
@@ -150,14 +151,14 @@
           <label for="primeira">É sua primeira vez com extensão?</label>
           <select id="primeira"><option value="">Escolha</option><option value="sim">Sim, primeira vez</option><option value="nao">Não, já usei antes</option></select>
         </div>
-        <div class="field"><label for="alergias">Alergia ou sensibilidade nos olhos? (opcional)</label><textarea id="alergias" placeholder="Ex.: olhos sensíveis, alergia a cola, uso lente de contato"></textarea></div>
+        <div class="field"><label for="alergias">Alergia ou sensibilidade nos olhos? (opcional)</label><textarea id="alergias" maxlength="300" placeholder="Ex.: olhos sensíveis, alergia a cola, uso lente de contato"></textarea></div>
         <div class="field">
           <label for="cupom">Cupom (opcional)</label>
-          <div class="coupon"><input id="cupom" autocapitalize="characters" placeholder="NIVER-…"><button type="button" class="btn btn-line" id="aplicar">Aplicar</button></div>
+          <div class="coupon"><input id="cupom" autocapitalize="characters" maxlength="40" placeholder="NIVER-…"><button type="button" class="btn btn-line" id="aplicar">Aplicar</button></div>
           <span class="small" id="cupomMsg"></span>
         </div>
         <label class="check"><input type="checkbox" id="aceite"> <span>Li e aceito a <a href="#politica">política de sinal, remarcação e cancelamento</a>.</span></label>
-        <label class="check"><input type="checkbox" id="msgs"> Aceito receber mensagens do Studio Glam Lashes no WhatsApp: confirmação, lembretes e novidades.</label>
+        <label class="check"><input type="checkbox" id="msgs"> Aceito receber mensagens da Ester Bonelá no WhatsApp: confirmação, lembretes e novidades.</label>
         <span class="err" id="e-aceite" style="color:var(--err);font-size:14px"></span>
         <div class="nav-row"><button type="submit" class="btn btn-main">Revisar agendamento</button></div>
       </form>
@@ -256,7 +257,7 @@
 </section>
 </main>
 
-<footer><div class="wrap"><a class="foot-logo" href="#" aria-label="Studio Glam Lashes, voltar ao topo" data-logo="full"></a><span>© 2026 Studio Glam Lashes · lash design por Ester Bonelá</span><span id="footWa"></span></div></footer>
+<footer><div class="wrap"><a class="foot-logo" href="#" aria-label="Ester Bonelá, voltar ao topo" data-logo="full"></a><span>© 2026 Ester Bonelá · lash designer</span><span id="footWa"></span></div></footer>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/api.js"></script>
