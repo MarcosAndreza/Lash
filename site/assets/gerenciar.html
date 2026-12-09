@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Meu agendamento: Studio Glam Lashes</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#440512">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .mini{padding:20px max(5vw,18px);overflow:hidden;position:relative}
+  .mini .spots{width:220px;right:-60px;top:-70px;opacity:.5}
+  .status{display:inline-block;padding:6px 14px;border-radius:999px;font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);margin-bottom:14px}
+  .status.off{background:color-mix(in srgb,var(--err) 12%,transparent);color:var(--err)}
+  #box h2{font-size:32px}
+  .stack-actions{display:grid;gap:10px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="demo-bar" id="demoBar" hidden>Modo demonstração: este é um agendamento de exemplo.</div>
+<header class="mini wine"><div class="spots" id="sp"></div><a class="brand" href="index.html" aria-label="Studio Glam Lashes, início"><span class="brand-mono" data-logo="mono"></span><span class="brand-txt">Studio Glam Lashes</span></a></header>
+
+<main class="band agendar" style="min-height:80vh">
+  <div class="booking" id="box" aria-live="polite">
+    <p class="small">Carregando seu agendamento…</p>
+  </div>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/gerenciar.js"></script>
+</body>
+</html>
